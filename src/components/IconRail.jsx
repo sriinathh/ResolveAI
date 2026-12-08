@@ -1,0 +1,6 @@
+import { ChartNoAxesColumn, CircleHelp, Inbox, Layers3, LifeBuoy, UsersRound, Zap } from 'lucide-react'
+
+export default function IconRail({ active = 'inbox', onNavigate, unreadCount = 0, currentUser }) {
+  const nav = [{id:'inbox',Icon:Inbox,badge:unreadCount ? String(unreadCount) : ''},{id:'tickets',Icon:Layers3},{id:'knowledge',Icon:CircleHelp},{id:'reports',Icon:ChartNoAxesColumn}]
+  return <aside className="icon-rail"><button className="brand-mark" aria-label="ResolveAI home" onClick={()=>onNavigate('inbox')}><Zap size={19} fill="currentColor" strokeWidth={2.5}/></button><div className="rail-nav">{nav.map(({id,Icon,badge})=><button key={id} onClick={()=>onNavigate(id)} className={`rail-button ${active===id?'active':''}`} title={id}><Icon size={19}/>{badge&&<i>{badge}</i>}</button>)}</div><div className="rail-spacer"/>{currentUser?.role==='admin'&&<button className={`rail-button ${active==='teammates'?'active':''}`} title="People and teams" onClick={()=>onNavigate('teammates')}><UsersRound size={19}/></button>}<button className={`rail-button ${active==='notifications'?'active':''}`} title="Notifications" onClick={()=>onNavigate('notifications')}><LifeBuoy size={19}/>{unreadCount>0&&<i>{unreadCount}</i>}</button><div className="rail-user">{(currentUser?.full_name||'?').split(/\s+/).map(word=>word[0]).slice(0,2).join('').toUpperCase()}</div></aside>
+}

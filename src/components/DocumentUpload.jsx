@@ -1,0 +1,7 @@
+﻿import { FileUp, UploadCloud } from 'lucide-react'
+import { useRef, useState } from 'react'
+export default function DocumentUpload({onUpload}) {
+  const input=useRef(null),[dragging,setDragging]=useState(false),[progress,setProgress]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState('')
+  const upload=async(files)=>{const selected=[...files];if(!selected.length)return;setError('');setBusy(true);setProgress(0);try{await onUpload(selected,value=>setProgress(value))}catch(err){setError(err?.message||'Upload failed.')}finally{setBusy(false);setProgress(0);if(input.current)input.current.value=''}}
+  return <section className={`document-upload ${dragging?'is-dragging':''}`} onDragOver={e=>{e.preventDefault();setDragging(true)}} onDragLeave={()=>setDragging(false)} onDrop={e=>{e.preventDefault();setDragging(false);upload(e.dataTransfer.files)}}><span className="upload-icon"><UploadCloud size={22}/></span><div><b>{busy?`Uploading… ${progress}%`:'Upload company documents'}</b><p>Drop PDF, DOCX, or TXT files here, or browse your device. Max 20 MB per file.</p>{error&&<small className="upload-error">{error}</small>}</div><button disabled={busy} onClick={()=>input.current?.click()}><FileUp size={15}/> Browse files</button><input ref={input} type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden onChange={e=>upload(e.target.files)}/>{busy&&<div className="upload-progress"><i style={{width:`${progress}%`}}/></div>}</section>
+}

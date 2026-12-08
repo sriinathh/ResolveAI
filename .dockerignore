@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.env
+backend/.env
+backend/venv
+backend/.pytest-temp
+backend/.audit-*
+backend/storage
+backend/*.db
+backend/*.log
+__pycache__
+*.py[cod]
