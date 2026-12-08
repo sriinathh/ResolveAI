@@ -1,5 +1,7 @@
 # ResolveAI
-https://res.cloudinary.com/dfeyi8eom/image/upload/Screenshot_2026-12-08_154507_dl1eyk.png
+<p align="center">
+  <img src="https://res.cloudinary.com/dfeyi8eom/image/upload/Screenshot_2026-12-08_154507_dl1eyk.png" alt="ResolveAI Screenshot" width="1000">
+</p>
 ResolveAI is an AI-assisted customer support inbox built around a FastAPI API, a React/Vite client, PostgreSQL persistence, and a local ChromaDB knowledge index. It preserves the existing dark, multi-column inbox as the primary workspace. The app is intended as a demonstrable development project; read the verification and limitations sections before treating it as production-ready.
 
 ## Features
